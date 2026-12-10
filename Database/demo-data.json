@@ -1,0 +1,200 @@
+{
+  "tutors": [
+    {
+      "name": "Tutor 1",
+      "subject": "Math",
+      "description": "Helps you with calculus and algebra: derivatives, integrals, matrices.\n                    Bring the exercise that blocks you and you will work through it step by step."
+    },
+    {
+      "name": "Tutor 2",
+      "subject": "Physics",
+      "description": "Helps you with mechanics: forces, Newton's laws, energy.\n                    Sessions start from the basics, then move on to exam-style problems."
+    },
+    {
+      "name": "Tutor 3",
+      "subject": "Computer science",
+      "description": "Helps you with programming and algorithms: Python, recursion, data structures.\n                    Bring your code and learn how to find and fix your bugs."
+    },
+    {
+      "name": "Tutor 4",
+      "subject": "System engineering",
+      "description": "Helps you describe and model a system: requirements, functional analysis, diagrams.\n                    Useful for preparing a group project or a design review."
+    },
+    {
+      "name": "Tutor 5",
+      "subject": "English",
+      "description": "Helps you practise your English: conversation, presentations, written reports.\n                    A relaxed way to gain confidence in class and in everyday life."
+    },
+    {
+      "name": "Tutor 6",
+      "subject": "Chemistry",
+      "description": "Helps you with general chemistry: atoms and bonds, reactions, moles and concentrations.\n                    Good for revising before a test or a lab session."
+    },
+    {
+      "name": "Tutor 7",
+      "subject": "Math",
+      "description": "Helps you with probability, statistics and analysis.\n                    The focus is on method, so that you can solve the next exercise on your own."
+    },
+    {
+      "name": "Tutor 8",
+      "subject": "Physics",
+      "description": "Helps you with electricity and thermodynamics: circuits, heat, energy transfers.\n                    Sessions link the formulas to concrete examples."
+    }
+  ],
+  "slots": [
+    {
+      "day": 1,
+      "start": "09:00",
+      "end": "10:30",
+      "subject": "math",
+      "tutor": "Tutor 1"
+    },
+    {
+      "day": 1,
+      "start": "11:00",
+      "end": "12:30",
+      "subject": "syseng",
+      "tutor": "Tutor 4"
+    },
+    {
+      "day": 1,
+      "start": "14:00",
+      "end": "15:00",
+      "subject": "english",
+      "tutor": "Tutor 5"
+    },
+    {
+      "day": 1,
+      "start": "16:00",
+      "end": "18:00",
+      "subject": "cs",
+      "tutor": "Tutor 3"
+    },
+    {
+      "day": 2,
+      "start": "08:30",
+      "end": "10:00",
+      "subject": "physics",
+      "tutor": "Tutor 2"
+    },
+    {
+      "day": 2,
+      "start": "10:30",
+      "end": "12:00",
+      "subject": "chemistry",
+      "tutor": "Tutor 6"
+    },
+    {
+      "day": 2,
+      "start": "13:30",
+      "end": "15:00",
+      "subject": "math",
+      "tutor": "Tutor 7"
+    },
+    {
+      "day": 2,
+      "start": "17:00",
+      "end": "18:30",
+      "subject": "math",
+      "tutor": "Tutor 1"
+    },
+    {
+      "day": 3,
+      "start": "09:00",
+      "end": "11:00",
+      "subject": "cs",
+      "tutor": "Tutor 3"
+    },
+    {
+      "day": 3,
+      "start": "14:00",
+      "end": "16:00",
+      "subject": "physics",
+      "tutor": "Tutor 8"
+    },
+    {
+      "day": 3,
+      "start": "16:30",
+      "end": "17:30",
+      "subject": "english",
+      "tutor": "Tutor 5"
+    },
+    {
+      "day": 4,
+      "start": "08:00",
+      "end": "09:30",
+      "subject": "syseng",
+      "tutor": "Tutor 4"
+    },
+    {
+      "day": 4,
+      "start": "10:00",
+      "end": "11:30",
+      "subject": "math",
+      "tutor": "Tutor 1"
+    },
+    {
+      "day": 4,
+      "start": "13:00",
+      "end": "14:30",
+      "subject": "physics",
+      "tutor": "Tutor 2"
+    },
+    {
+      "day": 4,
+      "start": "15:00",
+      "end": "16:30",
+      "subject": "chemistry",
+      "tutor": "Tutor 6"
+    },
+    {
+      "day": 4,
+      "start": "18:00",
+      "end": "19:30",
+      "subject": "math",
+      "tutor": "Tutor 7"
+    },
+    {
+      "day": 5,
+      "start": "09:30",
+      "end": "10:30",
+      "subject": "english",
+      "tutor": "Tutor 5"
+    },
+    {
+      "day": 5,
+      "start": "11:00",
+      "end": "12:30",
+      "subject": "cs",
+      "tutor": "Tutor 3"
+    },
+    {
+      "day": 5,
+      "start": "14:00",
+      "end": "15:30",
+      "subject": "physics",
+      "tutor": "Tutor 8"
+    },
+    {
+      "day": 5,
+      "start": "16:00",
+      "end": "17:30",
+      "subject": "syseng",
+      "tutor": "Tutor 4"
+    },
+    {
+      "day": 6,
+      "start": "10:00",
+      "end": "12:00",
+      "subject": "math",
+      "tutor": "Tutor 7"
+    },
+    {
+      "day": 6,
+      "start": "14:00",
+      "end": "15:30",
+      "subject": "physics",
+      "tutor": "Tutor 2"
+    }
+  ]
+}

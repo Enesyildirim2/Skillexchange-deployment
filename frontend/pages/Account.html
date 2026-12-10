@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Account — SkillExchange</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<link href="../css/pages.css" rel="stylesheet"/>
+</head>
+<body>
+<!-- HEADER -->
+<header class="header">
+<div class="header__container">
+<a class="logo" href="../index.html">SKILL<span class="logo__accent">EXCHANGE</span></a>
+<button aria-expanded="false" aria-label="Open menu" class="nav__toggle" id="navToggle">
+<span></span><span></span><span></span>
+</button>
+<nav class="nav" id="mainNav">
+<a class="nav__link" href="../index.html#concept">The concept</a>
+<a class="nav__link" href="tutors.html">Tutors</a>
+<a class="nav__link" href="Planning.html">Planning</a>
+<a aria-current="page" class="nav__link nav__link--active" href="Account.html">Account</a>
+<a class="nav__link nav__link--cta" href="Planning.html">Book</a>
+</nav>
+</div>
+</header>
+<!-- PAGE HEADER -->
+<section class="page-header">
+<div class="page-header__container">
+<p class="breadcrumb">
+<a href="../index.html">Home</a>
+<span>›</span>
+<span class="breadcrumb__current">Account</span>
+</p>
+<h1 class="page-header__title">My account statement</h1>
+<p class="page-header__intro">
+                Track what you earn when you share your skills, and what you spend
+                when you learn from other members.
+            </p>
+</div>
+</section>
+<main class="page-content page-content--wide">
+<!-- EXPLANATORY TEXT -->
+<section aria-labelledby="explainerTitle" class="account-explainer">
+<h2 class="account-explainer__title" id="explainerTitle">How does this space work?</h2>
+<div class="account-explainer__text">
+<p>Your statement shows recorded credit earnings and spending. Booking a session does not automatically transfer credits; credit settlement is not yet implemented.</p>
+</div>
+</section>
+<!-- STATEMENT -->
+<article class="statement">
+<!-- Statement banner: holder, account number, period -->
+<header class="statement__head">
+<div>
+<p class="statement__label">Account holder</p>
+<p class="statement__holder">—</p>
+<p class="statement__account">—</p>
+</div>
+<div class="statement__period">
+<p class="statement__label">Period</p>
+<p class="statement__dates">—</p>
+</div>
+</header>
+<!-- Summary: balance, earnings, spending -->
+<div class="summary">
+<div class="summary__item summary__item--balance">
+<p class="summary__label">Current balance</p>
+<p class="summary__value">—</p>
+</div>
+<div class="summary__item">
+<p class="summary__label">Earnings this month</p>
+<p class="summary__value amount--gain">—</p>
+</div>
+<div class="summary__item">
+<p class="summary__label">Spending this month</p>
+<p class="summary__value amount--loss">—</p>
+</div>
+<div class="summary__item">
+<p class="summary__label">Net change</p>
+<p class="summary__value amount--gain">—</p>
+</div>
+</div>
+<!-- 6-month trend (CSS bars: height = --h in %) -->
+<!-- Transaction details -->
+<section class="operations">
+<div class="operations__header">
+<h2 class="statement__section-title">Transaction details</h2>
+<!-- Filters: handled by main.js (data-filter = all / gain / loss) -->
+<div aria-label="Filter transactions" class="filters" id="statementFilters" role="group">
+<button class="filters__btn filters__btn--active" data-filter="all" type="button">All</button>
+<button class="filters__btn" data-filter="gain" type="button">Earnings</button>
+<button class="filters__btn" data-filter="loss" type="button">Spending</button>
+</div>
+</div>
+<div class="table-wrap">
+<table class="ledger" id="ledger">
+<thead>
+<tr>
+<th scope="col">Date</th>
+<th scope="col">Transaction</th>
+<th scope="col">Category</th>
+<th class="num" scope="col">Debit</th>
+<th class="num" scope="col">Credit</th>
+<th class="num" scope="col">Balance</th>
+</tr>
+</thead>
+<tbody></tbody>
+
+</table>
+</div>
+</section>
+</article>
+</main>
+<footer class="footer">
+<p>© 2026 Skill Exchange — Group Project</p>
+</footer>
+<script src="../JS/main.js"></script>
+</body>
+</html>
