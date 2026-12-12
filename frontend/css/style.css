@@ -1,20 +1,26 @@
-/* 1. VARIABLES */
+/* ============================================
+   1. VARIABLES (notre palette et nos réglages centraux)
+   ============================================ */
 :root {
-    /* Colors */
-    --bleu-marine: #0A1931;
-    --bleu-fonce: #13294B;
-    --bleu-clair: #8FB3E8;
-    --noir: #0A0A0A;
+    /* Couleurs */
+    --bleu-marine: #0A1931;   /* couleur principale */
+    --bleu-fonce: #13294B;    /* boutons, numéros, termes */
+    --bleu-clair: #8FB3E8;    /* accent lisible sur fond sombre */
+    --noir: #0A0A0A;          /* touches de noir */
     --blanc: #FFFFFF;
     --texte-fonce: #0A0A0A;
 
-    /* Typography */
+    /* Typographie */
     --font-titre: 'Cormorant Garamond', serif;
     --font-texte: 'Inter', sans-serif;
 }
 
-/* 2. RESET */
-* {
+/* ============================================
+   2. RESET (on neutralise les styles par défaut du navigateur)
+   ============================================ */
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -25,24 +31,31 @@ body {
     color: var(--texte-fonce);
     background-color: var(--blanc);
     line-height: 1.6;
+    /* line-height = espace entre les lignes de texte, 1.6 = confortable à lire */
 }
 
-/* 3. HEADER */
+/* ============================================
+   3. HEADER
+   ============================================ */
 .header {
     position: fixed;
+    /* fixed = reste collé en haut même quand on scrolle */
     top: 0;
     left: 0;
     width: 100%;
+    /* fond gris-bleu très clair pour la partie menu (le bloc du logo reste sombre) */
     background-color: rgba(226, 232, 242, 0.97);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     z-index: 100;
+    /* z-index élevé = passe au-dessus des autres éléments */
     border-bottom: 1px solid rgba(10, 25, 49, 0.12);
 }
 
 .header__container {
     max-width: 1200px;
     margin: 0 auto;
+    /* margin 0 auto = centre horizontalement le bloc */
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -55,20 +68,27 @@ body {
     font-weight: 700;
     letter-spacing: 0.12em;
     line-height: 1;
+    /* line-height 1 = le logo plus grand n'augmente pas la hauteur du header */
     color: var(--blanc);
     text-decoration: none;
     margin-left: -24px;
+    /* -24px ≈ 6 mm : décale le titre vers la gauche */
 
+    /* Bloc sombre derrière le logo : crée une rupture avec la partie menu (bleu) */
     position: relative;
     align-self: stretch;
+    /* stretch + marges négatives = le bloc prend toute la hauteur du header */
     margin-block: -1.25rem;
     display: flex;
     align-items: center;
     padding-right: 3.5rem;
     background-color: #0D1015;
+    /* clip-path découpe le bloc : bord droit en biais (haut à droite -> bas 25px plus à gauche).
+       -100vw à gauche = on garde aussi le prolongement jusqu'au bord de l'écran (::before) */
     clip-path: polygon(-100vw 0, 100% 0, calc(100% - 25px) 100%, -100vw 100%);
 }
 
+/* Prolonge le bloc sombre jusqu'au bord gauche de l'écran */
 .logo::before {
     content: "";
     position: absolute;
@@ -79,6 +99,7 @@ body {
     background-color: #0D1015;
 }
 
+/* Liseré bleu clair qui suit exactement le bord en biais */
 .logo::after {
     content: "";
     position: absolute;
@@ -87,6 +108,7 @@ body {
     clip-path: polygon(calc(100% - 3px) 0, 100% 0, calc(100% - 25px) 100%, calc(100% - 28px) 100%);
 }
 
+/* "EXCHANGE" se distingue de "SKILL" : bleu clair, italique, plus fin */
 .logo__accent {
     color: var(--bleu-clair);
     font-style: italic;
@@ -100,6 +122,7 @@ body {
     gap: 0.75rem;
 }
 
+/* Chaque titre de page est dans un encadré */
 .nav__link {
     font-size: 0.95rem;
     color: var(--bleu-marine);
@@ -111,6 +134,7 @@ body {
     transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
+/* "The concept" (premier lien) légèrement décalé vers la droite */
 .nav__link:first-child {
     position: relative;
     left: 6px;
@@ -122,6 +146,7 @@ body {
     border-color: var(--bleu-marine);
 }
 
+/* Lien de la page sur laquelle on se trouve */
 .nav__link--active {
     border-color: var(--bleu-marine);
     background-color: rgba(10, 25, 49, 0.08);
@@ -139,6 +164,7 @@ body {
     border-color: var(--noir);
 }
 
+/* Bouton "burger" : caché sur grand écran, affiché seulement en mobile (voir media query) */
 .nav__toggle {
     display: none;
     flex-direction: column;
@@ -160,6 +186,7 @@ body {
     transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
+/* Quand le menu est ouvert (classe ajoutée par main.js), on transforme le burger en croix */
 .nav__toggle[aria-expanded="true"] span:nth-child(1) {
     transform: translateY(7px) rotate(45deg);
 }
@@ -172,13 +199,17 @@ body {
     transform: translateY(-7px) rotate(-45deg);
 }
 
-/* 4. HERO */
+/* ============================================
+   4. HERO
+   ============================================ */
 .hero {
     min-height: 100vh;
+    /* 100vh = 100% de la hauteur visible de l'écran */
     display: flex;
     align-items: center;
     padding: 0 2rem;
     background-color: var(--bleu-marine);
+    /* dégradé du noir vers le bleu marine */
     background-image: linear-gradient(135deg, var(--noir) 0%, var(--bleu-marine) 55%, var(--bleu-fonce) 100%);
     position: relative;
     overflow: hidden;
@@ -220,7 +251,8 @@ body {
     margin-bottom: 2.5rem;
 }
 
-.hero__line {
+/* Élément signature : une fine aiguille dorée en arrière-plan, légèrement inclinée */
+.hero__hand {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -232,7 +264,9 @@ body {
     z-index: 1;
 }
 
-/* 5. BUTTONS */
+/* ============================================
+   5. BOUTONS
+   ============================================ */
 .btn {
     display: inline-block;
     text-decoration: none;
@@ -253,9 +287,12 @@ body {
     transform: translateY(-2px);
     background-color: var(--noir);
     color: var(--blanc);
+    /* léger effet de "soulèvement" au survol */
 }
 
-/* 6. CONCEPT */
+/* ============================================
+   6. CONCEPT (section novices / connaisseurs)
+   ============================================ */
 .concept {
     padding: 6rem 2rem;
 }
@@ -265,6 +302,7 @@ body {
     margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
+    /* grid avec 3 colonnes : carte / séparateur / carte */
     gap: 3rem;
     align-items: center;
 }
@@ -295,7 +333,9 @@ body {
     background-color: rgba(10, 25, 49, 0.12);
 }
 
-/* 7. FOOTER */
+/* ============================================
+   7. FOOTER
+   ============================================ */
 .footer {
     text-align: center;
     padding: 2rem;
@@ -304,7 +344,9 @@ body {
     font-size: 0.85rem;
 }
 
-/* 8. RESPONSIVE */
+/* ============================================
+   8. RESPONSIVE (adaptation mobile)
+   ============================================ */
 @media (max-width: 768px) {
     .hero__title {
         font-size: 2.3rem;
@@ -312,19 +354,23 @@ body {
 
     .concept__container {
         grid-template-columns: 1fr;
+        /* sur mobile, une seule colonne au lieu de 3 */
     }
 
     .concept__divider {
         display: none;
     }
 
+    /* Sur mobile, le burger devient visible... */
     .nav__toggle {
         display: flex;
     }
 
+    /* ...et la nav se transforme en panneau plein écran, caché par défaut */
     .nav {
         position: fixed;
         top: 73px;
+        /* hauteur approximative du header, pour se placer juste dessous */
         left: 0;
         width: 100%;
         height: calc(100vh - 73px);
@@ -333,10 +379,11 @@ body {
         justify-content: center;
         gap: 1.75rem;
         transform: translateX(100%);
+        /* hors écran par défaut, glisse depuis la droite */
         transition: transform 0.25s ease;
     }
 
-    /* This class is added/removed by main.js when the burger is clicked */
+    /* Cette classe est ajoutée/retirée par main.js au clic sur le burger */
     .nav.nav--open {
         transform: translateX(0);
     }
@@ -347,7 +394,204 @@ body {
         text-align: center;
     }
 
+    /* en mobile les liens sont empilés : on annule le décalage de "The concept" */
     .nav__link:first-child {
         left: 0;
     }
+}
+
+/* ============================================
+   PROFILE SLIDE-IN DRAWER (All Pages)
+   ============================================ */
+.profile-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-texte, 'Inter', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.45rem 0.9rem;
+    border-radius: 4px;
+    border: 1px solid #0A1931;
+    background-color: #0A1931;
+    color: #FFFFFF;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.profile-trigger:hover {
+    background-color: #13294B;
+    transform: translateY(-1px);
+}
+
+.profile-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 10, 0.55);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+    z-index: 998;
+}
+
+.profile-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.profile-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(390px, 92vw);
+    height: 100vh;
+    background: linear-gradient(160deg, #0A0A0A 0%, #0A1931 65%, #13294B 100%);
+    color: #FFFFFF;
+    box-shadow: -12px 0 36px rgba(10, 25, 49, 0.45);
+    transform: translateX(100%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.75rem 1.5rem;
+}
+
+.profile-drawer.is-open {
+    transform: translateX(0);
+}
+
+.profile-drawer__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.profile-drawer__eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8FB3E8;
+}
+
+.profile-drawer__close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.profile-drawer__close:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.profile-drawer__body {
+    flex: 1;
+    padding: 1.5rem 0;
+    overflow-y: auto;
+}
+
+.profile-drawer__name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 0.25rem;
+}
+
+.profile-drawer__account {
+    font-size: 0.85rem;
+    color: #8FB3E8;
+    letter-spacing: 0.06em;
+    margin-bottom: 1.5rem;
+}
+
+.profile-balance-box {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(143, 179, 232, 0.28);
+    border-radius: 8px;
+    padding: 1rem 1.15rem;
+    margin-bottom: 1.5rem;
+}
+
+.profile-balance-box__label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.profile-balance-box__value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-top: 0.2rem;
+}
+
+.profile-meta-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.profile-meta-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.88rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.profile-meta-list span:first-child {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.profile-meta-list span:last-child {
+    font-weight: 600;
+    text-align: right;
+    word-break: break-word;
+}
+
+.profile-drawer__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.profile-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    font-family: var(--font-texte, 'Inter', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.72rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+}
+
+.profile-btn--primary {
+    background: #FFFFFF;
+    color: #0A1931;
+}
+
+.profile-btn--secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.25);
 }

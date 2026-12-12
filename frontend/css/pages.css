@@ -1,8 +1,19 @@
-/* PAGES.CSS: styles for the secondary pages, loaded after style.css (uses its variables) */
+/* ============================================
+   PAGES.CSS
+   ============================================
+   Styles communs aux pages de contenu secondaires (Lexique, Histoire,
+   Maisons, Gammes, Catalogue). Ce fichier vient COMPLÉTER style.css,
+   pas le remplacer : il réutilise les mêmes variables (
+   --bleu-clair, --font-titre...) définies dans :root sur style.css.
+   Les deux fichiers sont donc toujours chargés ensemble.
+*/
 
-/* 1. PAGE HEADER */
+/* ============================================
+   1. EN-TÊTE DE PAGE (bandeau clair sous le header fixe)
+   ============================================ */
 .page-header {
     padding: 9rem 2rem 4rem;
+    /* 9rem en haut = assez pour ne pas être caché sous le header fixe */
     background-color: var(--bleu-marine);
     background-image: linear-gradient(135deg, var(--noir) 0%, var(--bleu-marine) 60%);
     color: var(--blanc);
@@ -13,7 +24,7 @@
     margin: 0 auto;
 }
 
-/* Breadcrumb */
+/* Fil d'Ariane : Accueil › Apprendre › Lexique */
 .breadcrumb {
     display: flex;
     gap: 0.5rem;
@@ -49,25 +60,25 @@
     max-width: 640px;
 }
 
-/* 2. GENERAL PAGE CONTENT */
+/* ============================================
+   2. CONTENU GÉNÉRAL DE PAGE
+   ============================================ */
 .page-content {
     max-width: 900px;
     margin: 0 auto;
     padding: 4rem 2rem 6rem;
 }
 
-/* 3. TUTOR LIST */
-.tutor-list {
+/* ============================================
+   3. LEXIQUE (cartes empilées : une par ligne, terme au-dessus de la définition)
+   ============================================ */
+.lexique__list {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
 }
 
-/* Tutor card: photo on the left, text on the right */
-.tutor {
-    display: flex;
-    align-items: flex-start;
-    gap: 2rem;
+.lexique__entry {
     background-color: var(--blanc);
     border: 1px solid rgba(10, 25, 49, 0.08);
     border-left: 3px solid var(--noir);
@@ -77,20 +88,12 @@
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.tutor:hover {
+.lexique__entry:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 24px rgba(10, 25, 49, 0.1);
 }
 
-.tutor__subject {
-    font-family: var(--font-titre);
-    font-size: 1.7rem;
-    font-weight: 600;
-    color: var(--bleu-marine);
-    margin-bottom: 0.75rem;
-}
-
-.tutor__name {
+.lexique__term {
     font-family: var(--font-titre);
     font-size: 1.3rem;
     font-weight: 600;
@@ -98,51 +101,66 @@
     margin-bottom: 0.75rem;
 }
 
-.tutor__description {
+.lexique__definition {
     color: rgba(10, 10, 10, 0.8);
 }
 
-.tutor__photo {
-    flex-shrink: 0;
-    width: 150px;
-    aspect-ratio: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border-radius: 50%;
-    background-color: rgba(10, 25, 49, 0.05);
+/* ============================================
+   4. CARTES (maisons, gammes...)
+   ============================================ */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
 }
 
-.tutor__photo:empty {
-    border: 2px dashed rgba(10, 25, 49, 0.25);
+/* Variante un seul encadré par ligne (ex: page Maisons), sur le modèle de .lexique__list */
+.card-grid--single {
+    grid-template-columns: 1fr;
 }
 
-.tutor__photo:empty::before {
-    content: "Photo";
-    font-size: 0.85rem;
-    color: rgba(10, 25, 49, 0.5);
+.card {
+    background-color: var(--blanc);
+    border: 1px solid rgba(10, 25, 49, 0.08);
+    border-top: 3px solid var(--bleu-marine);
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 12px rgba(10, 25, 49, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.tutor__photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(10, 25, 49, 0.1);
 }
 
-.tutor__info {
-    min-width: 0;
-    overflow-wrap: anywhere;
+/* Étiquette de classification (ex: "Suisse · Entrée de gamme accessible") */
+.card__eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--noir);
+    margin-bottom: 0.75rem;
 }
 
-@media (max-width: 600px) {
-    .tutor {
-        flex-direction: column;
-        align-items: center;
-    }
+.card__title {
+    font-family: var(--font-titre);
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--bleu-marine);
+    margin-bottom: 0.75rem;
 }
 
-/* 4. ACCOUNT STATEMENT */
+.card__text {
+    color: rgba(10, 10, 10, 0.75);
+    font-size: 0.95rem;
+}
+
+/* ============================================
+   5. ACCOUNT — RELEVÉ DE COMPTE
+   ============================================ */
+/* Couleurs propres au relevé : vert = gain, rouge = perte */
 :root {
     --gain: #1F7A4D;
     --perte: #B42318;
@@ -153,7 +171,7 @@
     max-width: 1100px;
 }
 
-/* --- Explanatory text --- */
+/* --- Texte explicatif (à rédiger) --- */
 .account-explainer {
     border-left: 3px solid var(--bleu-marine);
     background-color: rgba(10, 25, 49, 0.04);
@@ -174,7 +192,7 @@
     color: rgba(10, 10, 10, 0.75);
 }
 
-/* --- Statement --- */
+/* --- Le relevé : une "feuille" blanche --- */
 .statement {
     background-color: var(--blanc);
     border: 1px solid var(--ligne);
@@ -238,7 +256,7 @@
     color: var(--bleu-marine);
 }
 
-/* --- Summary --- */
+/* --- Résumé : 4 cases --- */
 .summary {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -287,7 +305,7 @@
     color: var(--perte);
 }
 
-/* --- 6-month chart --- */
+/* --- Graphique 6 mois (barres en CSS) --- */
 .trend {
     padding: 2rem 2.5rem 3rem;
     border-bottom: 1px solid var(--ligne);
@@ -344,6 +362,7 @@
     height: 100%;
 }
 
+/* La hauteur de chaque barre vient de la variable --h définie dans le HTML */
 .trend__bar {
     width: 18px;
     height: var(--h);
@@ -354,6 +373,7 @@
 .trend__bar--gain { background-color: var(--gain); }
 .trend__bar--loss { background-color: var(--perte); }
 
+/* Au survol du graphique, on atténue les autres barres pour lire celle visée */
 .trend__chart:hover .trend__bar { opacity: 0.45; }
 .trend__chart .trend__bar:hover { opacity: 1; }
 
@@ -369,7 +389,7 @@
     font-weight: 700;
 }
 
-/* --- Transactions --- */
+/* --- Opérations --- */
 .operations {
     padding: 2rem 2.5rem;
 }
@@ -407,6 +427,7 @@
     color: var(--blanc);
 }
 
+/* Le tableau peut défiler horizontalement sur petit écran */
 .table-wrap {
     overflow-x: auto;
 }
@@ -435,6 +456,7 @@
     border-bottom: 2px solid var(--bleu-marine);
 }
 
+/* Colonnes de montants : alignées à droite, chiffres de même largeur */
 .ledger .num {
     text-align: right;
     font-variant-numeric: tabular-nums;
@@ -486,11 +508,12 @@
     color: var(--blanc);
 }
 
+/* Lignes masquées par le filtre (classe ajoutée par main.js) */
 .ledger tr.is-hidden {
     display: none;
 }
 
-/* Category tags */
+/* Étiquettes de catégorie */
 .tag {
     display: inline-block;
     font-size: 0.72rem;
@@ -513,7 +536,7 @@
     color: rgba(10, 10, 10, 0.6);
 }
 
-/* --- Statement footer --- */
+/* --- Pied du relevé --- */
 .statement__foot {
     display: flex;
     flex-wrap: wrap;
@@ -585,13 +608,16 @@
         padding: 1.25rem;
     }
 }
-/* 5. PLANNING: AGENDA */
+/* ============================================
+   6. PLANNING — AGENDA DES TUTEURS
+   ============================================ */
 :root {
-    --papier: #FBFAF6;
-    --papier-fonce: #F2EFE7;
-    --aujourdhui: #8FB3E8;
+    --papier: #FBFAF6;       /* fond "page d'agenda" */
+    --papier-fonce: #F2EFE7; /* colonne de gauche, légèrement plus sombre */
+    --aujourdhui: #8FB3E8;   /* surlignage du jour actuel */
 }
 
+/* Une couleur par matière : --c = trait/texte, --bg = fond du créneau */
 .slot--math       { --c: #13294B; --bg: #E3EAF5; }
 .slot--physics    { --c: #5B21B6; --bg: #EDE7FA; }
 .slot--cs         { --c: #0E7490; --bg: #E0F2F6; }
@@ -603,7 +629,7 @@
     max-width: 1320px;
 }
 
-/* --- Agenda cover --- */
+/* --- La couverture : cadre bleu marine qui entoure la page --- */
 .agenda {
     padding: 14px;
     border-radius: 16px;
@@ -612,7 +638,7 @@
     box-shadow: 0 24px 60px rgba(10, 25, 49, 0.25);
 }
 
-/* --- Agenda page: month | binding | week --- */
+/* --- La page papier : 3 colonnes = mois | reliure | semaine --- */
 .agenda__page {
     display: grid;
     grid-template-columns: 250px 34px minmax(0, 1fr);
@@ -621,7 +647,7 @@
     overflow: hidden;
 }
 
-/* --- Left column --- */
+/* --- Colonne de gauche --- */
 .agenda__side {
     padding: 2rem 1.5rem;
     background-color: var(--papier-fonce);
@@ -653,7 +679,7 @@
     margin-bottom: 1.5rem;
 }
 
-/* Month mini-calendar */
+/* Mini-calendrier du mois */
 .minical {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -690,10 +716,12 @@
     background-color: rgba(10, 25, 49, 0.08);
 }
 
+/* Jours du mois précédent / suivant : grisés */
 .minical__day--out {
     color: rgba(10, 10, 10, 0.3);
 }
 
+/* Semaine affichée à droite : bandeau bleu clair */
 .minical__day--week {
     background-color: rgba(143, 179, 232, 0.35);
     border-radius: 0;
@@ -714,7 +742,7 @@
     margin-bottom: 0.6rem;
 }
 
-/* Subject list = legend + filter */
+/* Liste des matières = légende + filtre */
 .agenda__subjects {
     list-style: none;
     display: flex;
@@ -776,7 +804,7 @@
     color: rgba(10, 10, 10, 0.55);
 }
 
-/* --- Binding --- */
+/* --- Reliure : une colonne d'anneaux métalliques --- */
 .agenda__binding {
     background-color: var(--papier-fonce);
     background-image:
@@ -789,7 +817,7 @@
     box-shadow: inset -6px 0 10px -8px rgba(10, 25, 49, 0.35), inset 6px 0 10px -8px rgba(10, 25, 49, 0.35);
 }
 
-/* --- Week --- */
+/* --- Page de droite : la semaine --- */
 .agenda__week {
     padding: 1.75rem 1.75rem 1.5rem;
     min-width: 0;
@@ -855,9 +883,9 @@
     font-size: 0.85rem;
 }
 
-/* --- Calendar grid --- */
+/* --- La grille : colonne des heures + 6 jours ; en-tête + 24 demi-heures (08:00 → 20:00) --- */
 .calendar {
-    --row: 1.9rem;
+    --row: 1.9rem; /* hauteur d'une demi-heure */
     display: grid;
     grid-template-columns: 3.5rem repeat(6, minmax(110px, 1fr));
     grid-template-rows: auto repeat(24, var(--row));
@@ -868,7 +896,7 @@
 .calendar__corner,
 .calendar__day {
     grid-row: 1;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.75rem; /* laisse la place au libellé 08:00 sous l'en-tête */
 }
 
 .calendar__day {
@@ -897,6 +925,7 @@
     font-variant-numeric: tabular-nums;
 }
 
+/* Le jour actuel : pastille bleu marine */
 .calendar__day--today {
     background-color: var(--bleu-marine);
 }
@@ -909,6 +938,7 @@
     color: var(--blanc);
 }
 
+/* Fond d'une colonne de jour : un trait plein à chaque heure, plus léger à la demi-heure */
 .calendar__col {
     grid-row: 2 / -1;
     border-left: 1px solid var(--ligne);
@@ -934,11 +964,11 @@
     color: rgba(10, 10, 10, 0.5);
     text-align: right;
     padding-right: 0.6rem;
-    transform: translateY(-0.55em);
+    transform: translateY(-0.55em); /* l'étiquette est centrée sur le trait de l'heure */
     font-variant-numeric: tabular-nums;
 }
 
-/* Slot (placed in the grid by main.js) */
+/* Un créneau : placé dans la grille par main.js (gridColumn / gridRow) */
 .slot {
     position: relative;
     margin: 2px 4px;
@@ -963,6 +993,7 @@
     font-variant-numeric: tabular-nums;
 }
 
+/* Le jour est déjà indiqué par la colonne : on le garde seulement pour les lecteurs d'écran */
 .slot__day {
     position: absolute;
     width: 1px;
@@ -984,11 +1015,12 @@
     color: rgba(10, 10, 10, 0.65);
 }
 
+/* Créneau masqué par le filtre de matière (classe ajoutée par main.js) */
 .slot.is-hidden {
     display: none;
 }
 
-/* --- Responsive --- */
+/* --- Responsive : sur tablette/mobile, le mois passe au-dessus de la semaine --- */
 @media (max-width: 1000px) {
     .agenda__page {
         grid-template-columns: 1fr;
@@ -1040,13 +1072,20 @@
     }
 }
 
-/* 5 bis. AGENDA: TEXTURES (inline SVG noise) */
+/* ============================================
+   6 bis. AGENDA — TEXTURES ET MATIÈRES
+   ============================================
+   Le grain (cuir, papier) vient d'une petite image SVG de "bruit"
+   (feTurbulence) intégrée directement dans le CSS : aucune image à télécharger.
+*/
 :root {
+    /* grain clair pour le cuir de la couverture */
     --grain-cuir: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.22 0 0 0 -0.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* grain sombre, très fin, pour le papier */
     --grain-papier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0 0.12 0.16 0 0 0 -0.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* --- Cover texture --- */
+/* --- Couverture en cuir : grain + reflet + couture --- */
 .agenda {
     position: relative;
     padding: 18px 18px 24px;
@@ -1056,6 +1095,7 @@
         linear-gradient(135deg, var(--noir) 0%, var(--bleu-marine) 60%, var(--bleu-fonce) 100%);
 }
 
+/* La couture : un trait pointillé qui fait le tour de la couverture */
 .agenda::before {
     content: "";
     position: absolute;
@@ -1065,7 +1105,7 @@
     pointer-events: none;
 }
 
-/* --- Page texture --- */
+/* --- La page : grain de papier + tranche des feuilles empilées en bas --- */
 .agenda__page {
     position: relative;
     background-image: var(--grain-papier);
@@ -1075,7 +1115,7 @@
         0 8px 14px rgba(0, 0, 0, 0.35);
 }
 
-/* --- Left column texture --- */
+/* --- Colonne de gauche : papier kraft, ombre de courbure côté reliure --- */
 .agenda__side {
     position: relative;
     background-image:
@@ -1084,6 +1124,7 @@
     box-shadow: inset -14px 0 18px -16px rgba(10, 25, 49, 0.45);
 }
 
+/* Le marque-page (ruban) qui dépasse en haut de la colonne */
 .agenda__side::before {
     content: "";
     position: absolute;
@@ -1096,6 +1137,7 @@
     box-shadow: 0 2px 4px rgba(10, 25, 49, 0.25);
 }
 
+/* L'étiquette "Agenda des tuteurs" : petite étiquette en tissu cousue */
 .agenda__eyebrow {
     display: inline-block;
     padding: 0.3rem 0.7rem;
@@ -1107,6 +1149,7 @@
     box-shadow: 0 2px 4px rgba(10, 25, 49, 0.2);
 }
 
+/* Petit filet décoratif sous l'année */
 .agenda__year {
     display: flex;
     align-items: center;
@@ -1120,6 +1163,7 @@
     background-image: linear-gradient(to right, rgba(10, 25, 49, 0.35), transparent);
 }
 
+/* Mini-calendrier : une fiche blanche "scotchée" dans l'agenda */
 .minical {
     position: relative;
     padding: 1.1rem 0.7rem 0.8rem;
@@ -1131,6 +1175,7 @@
     transform: rotate(-0.8deg);
 }
 
+/* Le morceau de scotch */
 .minical::before {
     content: "";
     position: absolute;
@@ -1145,11 +1190,13 @@
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
+/* Titre "Matières" façon titre de chapitre */
 .agenda__side-title {
     padding-bottom: 0.3rem;
     border-bottom: 1px solid rgba(10, 25, 49, 0.2);
 }
 
+/* Matières : comme une table des matières, avec points de conduite ····· jusqu'au nombre */
 .agenda__subject {
     position: relative;
 }
@@ -1168,6 +1215,7 @@
     border-bottom: 2px dotted rgba(10, 25, 49, 0.18);
 }
 
+/* Matière sélectionnée : un onglet de couleur dépasse sur la gauche */
 .agenda__subject--active::before {
     content: "";
     position: absolute;
@@ -1179,6 +1227,7 @@
     background-color: var(--c, var(--bleu-marine));
 }
 
+/* Nombre de créneaux : petit encart "écrit à la main" en bas de colonne */
 .agenda__count {
     padding: 0.7rem 0.9rem;
     background-color: rgba(143, 179, 232, 0.18);
@@ -1190,7 +1239,7 @@
     color: var(--bleu-marine);
 }
 
-/* --- Week texture --- */
+/* --- Page de droite : ombre de courbure côté reliure --- */
 .agenda__week {
     box-shadow: inset 14px 0 18px -16px rgba(10, 25, 49, 0.45);
 }
@@ -1206,7 +1255,127 @@
     }
 }
 
-/* 6. PLANNING: BOOKING WINDOW */
+/* ============================================
+   7. EN ATTENTE — GRAPHIQUE BOURSIER (fictif)
+   ============================================ */
+.stock {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    background-color: var(--blanc);
+    border: 1px solid rgba(10, 25, 49, 0.12);
+    border-radius: 8px;
+}
+
+.stock__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.stock__ticker {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: rgba(10, 25, 49, 0.6);
+}
+
+.stock__price {
+    font-family: var(--font-titre);
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--bleu-marine);
+}
+
+.stock__change {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.stock__change--up { color: #1a7f37; }
+.stock__change--down { color: #c62828; }
+
+.stock__ranges {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.stock__range {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid rgba(10, 25, 49, 0.2);
+    border-radius: 4px;
+    background: transparent;
+    font-family: var(--font-texte);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--bleu-marine);
+    cursor: pointer;
+}
+
+.stock__range--active {
+    background-color: var(--bleu-fonce);
+    border-color: var(--bleu-fonce);
+    color: var(--blanc);
+}
+
+.stock__plot {
+    position: relative;
+    height: 360px;
+}
+
+.stock__plot svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+.stock__grid { stroke: rgba(10, 25, 49, 0.08); stroke-width: 1; }
+.stock__axis { font-size: 11px; fill: rgba(10, 25, 49, 0.55); font-family: var(--font-texte); }
+.stock__line { fill: none; stroke: var(--bleu-fonce); stroke-width: 2; stroke-linejoin: round; }
+.stock__area { fill: rgba(143, 179, 232, 0.25); }
+.stock__cross { stroke: rgba(10, 25, 49, 0.35); stroke-width: 1; stroke-dasharray: 3 3; }
+.stock__dot { fill: var(--bleu-fonce); stroke: var(--blanc); stroke-width: 2; }
+
+.stock__tooltip {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    padding: 0.4rem 0.7rem;
+    background-color: var(--bleu-marine);
+    color: var(--blanc);
+    border-radius: 4px;
+    font-size: 0.8rem;
+    text-align: center;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.stock__tip-date {
+    display: block;
+    opacity: 0.75;
+    font-size: 0.72rem;
+}
+
+.stock__caption {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: rgba(10, 25, 49, 0.55);
+}
+
+@media (max-width: 600px) {
+    .stock { padding: 1rem; }
+    .stock__plot { height: 260px; }
+}
+
+/* ============================================
+   8. PLANNING — FENÊTRE DE RÉSERVATION
+   ============================================ */
 .slot {
     cursor: pointer;
 }
@@ -1216,6 +1385,7 @@
     outline-offset: 2px;
 }
 
+/* La fenêtre : padding à 0 pour que seul le fond sombre ferme au clic */
 .booking {
     width: min(440px, calc(100% - 32px));
     margin: auto;
@@ -1319,4 +1489,200 @@
 
 .booking__submit:hover {
     background-color: var(--noir);
+}
+
+/* ============================================
+   PROFILE SLIDE-IN DRAWER (All Pages)
+   ============================================ */
+.profile-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-texte, 'Inter', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.45rem 0.9rem;
+    border-radius: 4px;
+    border: 1px solid #0A1931;
+    background-color: #0A1931;
+    color: #FFFFFF;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.profile-trigger:hover {
+    background-color: #13294B;
+    transform: translateY(-1px);
+}
+
+.profile-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 10, 0.55);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+    z-index: 998;
+}
+
+.profile-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.profile-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(390px, 92vw);
+    height: 100vh;
+    background: linear-gradient(160deg, #0A0A0A 0%, #0A1931 65%, #13294B 100%);
+    color: #FFFFFF;
+    box-shadow: -12px 0 36px rgba(10, 25, 49, 0.45);
+    transform: translateX(100%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.75rem 1.5rem;
+}
+
+.profile-drawer.is-open {
+    transform: translateX(0);
+}
+
+.profile-drawer__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.profile-drawer__eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8FB3E8;
+}
+
+.profile-drawer__close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.profile-drawer__close:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.profile-drawer__body {
+    flex: 1;
+    padding: 1.5rem 0;
+    overflow-y: auto;
+}
+
+.profile-drawer__name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 0.25rem;
+}
+
+.profile-drawer__account {
+    font-size: 0.85rem;
+    color: #8FB3E8;
+    letter-spacing: 0.06em;
+    margin-bottom: 1.5rem;
+}
+
+.profile-balance-box {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(143, 179, 232, 0.28);
+    border-radius: 8px;
+    padding: 1rem 1.15rem;
+    margin-bottom: 1.5rem;
+}
+
+.profile-balance-box__label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.profile-balance-box__value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-top: 0.2rem;
+}
+
+.profile-meta-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.profile-meta-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.88rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.profile-meta-list span:first-child {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.profile-meta-list span:last-child {
+    font-weight: 600;
+    text-align: right;
+    word-break: break-word;
+}
+
+.profile-drawer__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.profile-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    font-family: var(--font-texte, 'Inter', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.72rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+}
+
+.profile-btn--primary {
+    background: #FFFFFF;
+    color: #0A1931;
+}
+
+.profile-btn--secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.25);
 }
