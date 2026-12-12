@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — SkillExchange</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body class="auth-page">
+
+    <header class="topbar">
+        <a href="../index.html" class="topbar__brand">SKILL <span>EXCHANGE</span></a>
+        <nav class="topbar__nav">
+                <a href="../index.html" class="nav-pill">The concept</a>
+                <a href="tutors.html" class="nav-pill">Tutors</a>
+                <a href="Account.html" class="nav-pill">Account</a>
+                <a href="login.html" class="nav-pill">Log in</a>
+                <a href="registration.html" class="nav-pill nav-pill--active">Register</a>
+            </nav>
+    </header>
+
+    <main class="auth-wrapper">
+        <section class="auth-card auth-card--wide" aria-labelledby="registerTitle">
+            <p class="auth-eyebrow">Discover a new era of learning</p>
+            <h1 class="auth-title" id="registerTitle">Share your <em>skill.</em></h1>
+            <p class="auth-subtitle">Join the student network and receive <strong>50.00 Cd</strong> welcome credits to book your first session.</p>
+
+            <div id="authMessage" class="auth-message" role="alert"></div>
+
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="regFullName">Full Name</label>
+                    <input type="text" maxlength="100" id="regFullName" name="full_name" placeholder="e.g. Anna Ozoliņa" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regEmail">Student Email</label>
+                        <input type="email" maxlength="100" id="regEmail" name="email" placeholder="anna@edu.rtu.lv" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regDob">Date of Birth</label>
+                        <input type="date" id="regDob" name="date_of_birth" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" name="password" placeholder="Min. 12 characters" minlength="12" maxlength="128" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regConfirm">Confirm Password</label>
+                        <input type="password" id="regConfirm" name="confirm_password" placeholder="Repeat password" minlength="12" maxlength="128" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" id="registerBtn">Create account</button>
+            </form>
+
+            <p class="auth-footer">
+                Already have an account? <a href="login.html">Log in here</a>
+            </p>
+        </section>
+    </main>
+
+    <script src="../JS/auth.js"></script>
+</body>
+</html>

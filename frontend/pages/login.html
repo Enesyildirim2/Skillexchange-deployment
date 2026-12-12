@@ -1,50 +1,60 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Sign in or register | SkillExchange</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="../css/style.css" rel="stylesheet"/>
-<link href="../css/pages.css" rel="stylesheet"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in — SkillExchange</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/auth.css">
 </head>
-<body>
-<!-- HEADER -->
-<header class="header">
-<div class="header__container">
-<a class="logo" href="../index.html">SKILL<span class="logo__accent">EXCHANGE</span></a>
-<button aria-expanded="false" aria-label="Open menu" class="nav__toggle" id="navToggle">
-<span></span><span></span><span></span>
-</button>
-<nav class="nav" id="mainNav">
-<a class="nav__link" href="../index.html#concept">The concept</a>
-<a class="nav__link" href="tutors.html">Tutors</a>
-<a class="nav__link" href="Planning.html">Planning</a>
-<a class="nav__link" href="Account.html">Account</a>
-<a class="nav__link nav__link--cta" href="Planning.html">Book</a>
-</nav>
-</div>
-</header>
-<!-- PAGE HEADER -->
-<section class="page-header">
-<div class="page-header__container">
-<p class="breadcrumb">
-<a href="../index.html">Home</a>
-<span>›</span>
-<span class="breadcrumb__current">Sign in or register</span>
-</p>
-<h1 class="page-header__title">Sign in or register</h1>
-</div>
-</section>
-<!-- CONTENT: TUTOR LIST -->
-<main class="page-content"><form class="booking__form" id="authForm"><label>Action <select class="booking__input" id="authMode"><option value="login">Sign in</option><option value="register">Register</option></select></label><label id="authName">Full name <input class="booking__input" maxlength="100" name="fullName"/></label><label>Email <input class="booking__input" maxlength="100" name="email" required="" type="email"/></label><label>Password (at least 12 characters) <input class="booking__input" maxlength="128" minlength="12" name="password" required="" type="password"/></label><button class="booking__submit">Continue</button><p id="authError" role="alert"></p></form></main>
-<!-- FOOTER -->
-<footer class="footer">
-<p>© 2026 Skill Exchange — Group Project</p>
-</footer>
-<script src="../JS/main.js"></script>
+<body class="auth-page">
+
+    <header class="topbar">
+        <a href="../index.html" class="topbar__brand">SKILL <span>EXCHANGE</span></a>
+        <nav class="topbar__nav">
+                <a href="../index.html" class="nav-pill">The concept</a>
+                <a href="tutors.html" class="nav-pill">Tutors</a>
+                <a href="Account.html" class="nav-pill">Account</a>
+                <a href="login.html" class="nav-pill nav-pill--active">Log in</a>
+                <a href="registration.html" class="nav-pill">Register</a>
+            </nav>
+    </header>
+
+    <main class="auth-wrapper">
+        <section class="auth-card" aria-labelledby="loginTitle">
+            <p class="auth-eyebrow">Welcome back</p>
+            <h1 class="auth-title" id="loginTitle">Sign in to <em>learn.</em></h1>
+            <p class="auth-subtitle">Access your credit balance, booked tutoring sessions, and peer exchanges.</p>
+
+            <div id="authMessage" class="auth-message" role="alert"></div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">University Email</label>
+                    <input type="email" id="loginEmail" name="email" placeholder="name@edu.rtu.lv" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <div class="form-meta">
+                    
+                    <a href="registration.html">Need an account?</a>
+                </div>
+
+                <button type="submit" class="btn-primary" id="loginBtn">Log in</button>
+            </form>
+
+            <p class="auth-footer">
+                New to SkillExchange? <a href="registration.html">Create a student account</a>
+            </p>
+        </section>
+    </main>
+
+    <script src="../JS/auth.js"></script>
 </body>
 </html>

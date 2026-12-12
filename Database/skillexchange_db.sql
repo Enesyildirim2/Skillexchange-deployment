@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS users (
     full_name VARCHAR(100) NOT NULL,
     email VARCHAR(100) UNIQUE NOT NULL, -- Added missing comma here
     password_hash VARCHAR(255),
+    date_of_birth DATE NULL,
     current_balance DECIMAL(10, 2) DEFAULT 0.00
 );
 

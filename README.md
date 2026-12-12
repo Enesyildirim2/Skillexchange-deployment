@@ -1,36 +1,31 @@
-# SkillExchange V2.1
+# SkillExchange V2.2 — merged update
 
-HTML/CSS/JavaScript, Express and MySQL. Express serves both the web interface and API from one origin.
+The existing Railway-compatible backend and frontend are the base. New login and registration design, date of birth, profile drawer, and 50-credit welcome bonus are integrated with server-side sessions. Existing users retain their passwords, account numbers, balances and bookings. No bonus is retroactively applied. The existing credit category `Referral bonus` is reused for the welcome bonus with a descriptive ledger entry.
 
-## Run locally
+## Upgrade the existing Railway deployment
 
-1. Install Node.js 22+ and MySQL 8+. Create a **new empty** database named `skillexchange_db` and a database user with access to it. Do not reuse the original exposed password.
-2. Copy `.env.example` to `.env` (`copy .env.example .env` on Windows, `cp .env.example .env` on Linux/macOS). Fill in the MySQL credentials.
-3. From the project root run:
+1. Back up the existing MySQL database (Railway MySQL service). Keep the current application commit available for rollback.
+2. Replace the source files in your existing deployment repository with this folder's contents, preserving its `.git` directory and local `.env` if present. Remove obsolete duplicate root HTML/JS/SQL files, `Skill exchange` directory/archive, old credential files, and any stale package-lock.json from the incompatible project. Do not copy any of those files into this release. Review `git status` before committing. Rotate any credentials previously committed.
+3. Run `npm install` from the project root and commit the generated package-lock.json. It must match this version's package.json. Run `npm test` and `npm audit` and review results.
+4. Keep the existing Railway application and MySQL services and environment variables. `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `NODE_ENV=production` must be set. For the existing private Railway connection, `DB_TRUST_PRIVATE_NETWORK=true` permits public-key retrieval only for `.railway.internal` hosts; prefer verified TLS where supported (`DB_SSL=true`). Never enable unverified retrieval for a public host. Keep `.env` out of Git.
+5. Keep root directory `/`, pre-deploy `npm run seed`, start `npm start`, health check `/api/health`, timeout 300 seconds. Dockerfile installs dependencies. Railway supplies PORT. The seed command creates missing tables, adds nullable `users.date_of_birth` if absent, and extends demo availability. It does not drop tables, modify existing balances or overwrite existing users. This migration assumes the previously deployed V2.1 schema; it is not an upgrade from the incompatible legacy schema. Run only one initialization job at a time.
+6. Push to a test branch/staging deployment with a copy of the database if possible, then deploy to main after testing. If pre-deploy fails, inspect logs; do not delete the database. A code rollback can leave the additive date-of-birth column in place.
 
-```sh
-npm install
-npm run seed
-npm test
-npm start
-```
+## Smoke tests
 
-4. Open http://localhost:5000. Register your own account (password at least 12 characters). Go to Planning, select a future slot, book it and open My bookings. Refresh to verify persistence. Try the same slot from a second account; it should no longer be available.
+- `/api/health`, `/api/tutors`, `/api/skills` respond successfully.
+- Existing user logs in and retains balance/bookings. Missing date of birth displays Not provided.
+- Register a new test account with a valid date of birth and a password of 12–128 characters. Verify 50.00 Cd and exactly one welcome ledger entry, including after logout/login and redeployment. Duplicate registration must not add another bonus.
+- Profile drawer displays only the signed-in user's data; log out and confirm `/api/me`, `/api/transactions`, `/api/bookings` return 401.
+- Book a future session, refresh, confirm persistence and verify a second user cannot book the same slot.
+- Check the registration/login links, mobile navigation, account filters and profile drawer.
 
-The seed command creates tables and adds the eight original placeholder tutors and eight weeks of sample availability in UTC. It can be rerun to extend availability. Sample tutors cannot log in. Existing databases require a separate migration: `CREATE TABLE IF NOT EXISTS` does not upgrade old tables. Back up existing data; do not delete it.
+## Local setup
 
-## Deploy (generic Node hosting / Railway-style service)
+Node.js 22+ and MySQL 8+ are required. Create a database and dedicated user, copy `.env.example` to `.env`, fill credentials, then `npm install`, `npm run seed`, `npm test`, `npm start`. Open http://localhost:5000. Local public-key retrieval is permitted only for development at 127.0.0.1. Use HTTPS in production for secure cookies.
 
-- Push this project to GitHub, excluding `.env` and `node_modules`. If using the old repository, remove tracked `Database/db_credentials.env` and rotate the old password; old commits may still contain secrets. This archive excludes the original `.git` directory deliberately.
-- Provision a MySQL 8 database and a Node service from the repository root. Set `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and `NODE_ENV=production` in the hosting dashboard. Set `DB_SSL=true` if your database provider requires TLS with a trusted CA. Use the private database network where available.
-- Install with `npm install`, run `npm run seed` once against the new database using a trusted service shell or initialization job, and start with `npm start`. The server binds to `0.0.0.0` and respects `PORT`. A Dockerfile is also supplied.
-- Enable HTTPS (production login cookies require HTTPS). Set health check to `/api/health`. Confirm the platform uses one trusted reverse proxy; adjust Express trust proxy if your topology differs.
-- Commit the generated `package-lock.json` after the first successful install and use `npm ci` for reproducible builds afterward. Run `npm audit` and review results.
+## Limitations and verification
 
-## Scope and limitations
+Automatic credit settlement for tutoring/bookings, tutor management, cancellation, email verification, password recovery, and prevention of overlapping bookings across distinct slots remain outside this merge. The account and booking pages retain the deployed dynamic layout rather than the incoming static placeholders. Password minimum remains 12 characters; the incoming six-character rule and nonfunctional remember-me checkbox were not retained. Demo availability is in UTC. Date of birth is personal information; restrict database access and use test data for demonstrations. This is a university-project deployment candidate, not an audited production service.
 
-Registration/login/logout, private account/transaction reads, database-backed tutors/skills/availability, persistent bookings, atomic same-slot booking protection, and booking history are implemented. The original styles and main interface are retained. The unrelated watch placeholders were replaced. Credits are read from the ledger; automatic settlement, tutoring management, cancellation, password recovery, email verification, and prevention of overlapping bookings across different slots are not implemented. Tutor/availability management currently requires database administration. The demo data is synthetic; remove it before using real data. The account trend chart was removed rather than display fake values. Times are UTC. This is a university-project deployment candidate, not an audited production service.
-
-## Verification
-
-`node --test` (2 security unit tests) and `node --check` on all JavaScript files passed in the editing environment. npm registry access was unavailable (DNS failure), so dependencies and a lockfile could not be installed/generated. Live MySQL, HTTP integration, browser layout and hosted deployment are unverified. Run the above smoke test locally before publishing. Verify unauthorized `/api/me`, `/api/transactions`, `/api/bookings` return 401; confirm another account cannot view your bookings; verify a simultaneous booking yields one success and one conflict. Do not expose real personal data until those checks pass.
+JavaScript syntax and security unit tests passed. npm registry DNS failed in the editing environment, so no new lockfile was generated; the incoming incompatible lockfile is deliberately omitted. Live MySQL migration, integration tests and actual Railway deployment are not verified. Back up and test before production.
